@@ -279,7 +279,7 @@ const DAYS = [
   ["CHUM Northern Kitchen","古城內，正宗泰北菜。份量小但精緻，用餐時間常客滿，早點去。"],
   ["Dash Teak House","百年柚木屋改建的蘭納風泰式料理，晚上燈一亮很浪漫。"],
   ["Nun's Restaurant","古城 Rachadamnoen Soi 5，咖哩雞肉麵。週一到週六 11:00–21:00，今天有開。"],
-  ["Kao Soy Nimman","尼曼區，連續多年拿到米其林必比登，泰北咖哩麵，大碗又好吃。"]
+  ["Kao Soy Nimman","尼曼路 Soi 7，Maya 百貨附近，連續多年拿到米其林必比登。招牌是泰北咖哩麵 Khao Soi：椰奶咖哩湯配雞腿、粗蛋麵，上面再鋪一把炸脆麵。份量大又平價，用餐時間要排隊，但翻桌很快。跟 Kiyora 在同一條巷子，11/25 去也很順。"]
  ]},
 
 {n:4,iso:"2026-11-24",date:"11/24",dow:"二",title:"天燈節",sub:"今天的主角，下午就出發",stay:HOTEL,
@@ -301,13 +301,22 @@ const DAYS = [
 {n:5,iso:"2026-11-25",date:"11/25",dow:"三",title:"叢林滑索 × Kiyora",sub:"動完就去放鬆",stay:HOTEL,
  items:[
   {t:"09:30",a:"飯店大廳等 Jungle Flight",n:"09:30–10:00 司機來接。JF2：35 個平台、19 條滑索（不含烹飪課），訂單 ATP901666",tags:["已訂","接送"]},
-  {t:"14:00",a:"Kiyora Spa 來飯店接",n:"14:00–14:05 在大廳等。14:30 Deep Muscle Relief，THB 2,900，1 位。預約碼 W19NOV1735RS",warn:true,tags:["已訂","接送"]},
+  {t:"14:00",a:"Kiyora Spa 來飯店接",n:"14:00–14:05 在大廳等。14:30 Deep Muscle Relief，2 位。預約碼 W19NOV1735RS",warn:true,tags:["已訂","接送"]},
+  {t:"16:30",a:"尼曼區下午茶＋散步",n:"按完不急著回古城，在尼曼區逛逛，看下方推薦"},
+  {t:"18:30",a:"尼曼區晚餐",n:"吃完叫 Grab 回古城"},
   {t:"21:00",a:"早點睡",n:"明天 07:10 就要出門"}
  ],
- foot:"Kiyora 要房號，換房後把新房號回信給他們。",
+ foot:"Kiyora 要房號，換房後把新房號回信給他們。按完兩個人一起在尼曼區吃下午茶、晚餐。",
  tips:[
   ["滑索穿著","穿運動鞋和方便活動的衣服，手機綁好或收起來。"],
-  ["Kiyora Spa","在尼曼區 Nimman Soi 7。早點到，要先填健康資料表。小費隨意。"]
+  ["Kiyora Spa","在尼曼區 Nimman Soi 7。早點到，要先填健康資料表。小費隨意。"],
+  ["Guu Fusion Roti & Tea","下午茶。尼曼路 Soi 3 口，香蕉煎餅 Roti 專賣，鹹甜口味都有，一份大約 40–65 泰銖，開到很晚。"],
+  ["Ristr8to Coffee","就在 Guu Roti 隔壁，世界拉花冠軍的咖啡店，張立等你的時候可以先來這裡。"],
+  ["Mont Nomsod","尼曼區的烤吐司專賣店，必點香蘭醬吐司（Pandan custard and butter on toast）。"],
+  ["Tong Tem Toh","晚餐。尼曼路 Soi 13，泰北菜，晚餐常排隊，候位時就先用號碼點菜。"],
+  ["Kuakai Nimman","晚餐。米其林必比登推薦的泰菜。"],
+  ["So Lao","晚餐。Nimman Soi 7 對面，伊善菜、青木瓜沙拉。"],
+  ["Kao Soy Nimman","米其林必比登的泰北咖哩麵，就在 Kiyora 同一條巷子 Nimman Soi 7，按完走過去就到。份量大又平價，用餐時間要排隊但翻桌快。11/23 沒吃到的話，這天剛好補上。"]
  ]},
 
 {n:6,iso:"2026-11-26",date:"11/26",dow:"四",title:"清萊一日遊",sub:"白廟・藍廟・黑屋",stay:HOTEL,
@@ -429,6 +438,13 @@ const PLACES = {
   "Dash Teak House":"Dash Teak House Chiang Mai",
   "Nun's Restaurant":"Nun's Restaurant Rachadamnoen Chiang Mai",
   "Kao Soy Nimman":"Kao Soy Nimman Chiang Mai",
+  "Guu Fusion Roti & Tea":"Guu Fusion Roti & Tea Nimman Chiang Mai",
+  "Ristr8to Coffee":"Ristr8to Coffee Nimman Chiang Mai",
+  "Mont Nomsod":"Mont Nomsod Nimman Chiang Mai",
+  "Tong Tem Toh":"Tong Tem Toh Nimman Soi 13 Chiang Mai",
+  "Kuakai Nimman":"Kuakai Nimman Chiang Mai",
+  "So Lao":"So Lao Chiang Mai Nimman",
+  "尼曼區下午茶＋散步":"One Nimman Chiang Mai",
   "Wat Pan Whaen 木槌按摩":"Wat Phan Waen Chiang Mai",
   "THE HOUSE by Ginger":"THE HOUSE by Ginger Chiang Mai",
   "Jungle Flight 高空滑索":"Jungle Flight Zipline Chiang Mai",
@@ -576,7 +592,7 @@ function renderInfo(){
     <div class="note"><h4><i>食</i>THE HOUSE by Ginger</h4><p>11/24 (二) <b>11:30</b>，2 人。199 Moonmuang Rd.，11:00–23:00。<b>位子只保留 10 分鐘</b>，要改時間打 053-287-681 或回信 contact@thehousethailand.com。</p></div>
     <div class="note"><h4><i>約</i>CAD 天燈節（標準席）</h4><p>11/24 (二) <b>13:00–13:40</b> 大廳接送。訂單 RZ2601140G5968，漢清邁中文旅行社 +66-61-005-0573。帶護照＋印出的確認單。</p></div>
     <div class="note"><h4><i>約</i>Jungle Flight 高空滑索</h4><p>11/25 (三) <b>09:30–10:00</b> 大廳接送。JF2 35 平台・19 條滑索，2 人。訂單 ATP901666。</p></div>
-    <div class="note"><h4><i>約</i>Kiyora Spa</h4><p>11/25 (三) <b>14:30</b>（14:00–14:05 接送），Deep Muscle Relief THB 2,900，1 位。預約碼 W19NOV1735RS。<b>要回覆房號。</b></p></div>
+    <div class="note"><h4><i>約</i>Kiyora Spa</h4><p>11/25 (三) <b>14:30</b>（14:00–14:05 接送），Deep Muscle Relief，2 位。預約碼 W19NOV1735RS。<b>要回覆房號。</b></p></div>
     <div class="note"><h4><i>約</i>PNP Holiday 清萊一日遊</h4><p>11/26 (四) <b>07:10–07:30</b> 大廳接送，白廟＋藍廟＋黑屋，2 位。訂單 RYA475040，WhatsApp +66 92 455 5909。</p></div>
     <div class="note"><h4><i>約</i>Makkha Health & Spa（Rachadamnoen）</h4><p>11/26 (四) <b>21:00</b>，Sophie 熱石按摩 90 分、張立 泰式按摩配香膏 60 分，THB 3,280 已付清。Booking ID 100681，無接送。</p></div>`;
 }
