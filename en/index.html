@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>SL Chiang Mai 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SL Chiang Mai 2026">
+<meta name="theme-color" content="#2A1730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#2A1730; --indigo-2:#3E2346; --verm:#C8352B; --gold:#C9902A;
+  --paper:#FFFFFF; --wash:#F6F1EE; --rule:#E8DFDA;
+  --ink:#1E1418; --ink-60:#665A60; --ink-40:#968A90;
+  --serif:"Noto Serif TC",'Songti TC','PingFang TC',serif;
+  --sans:"Noto Sans TC",'PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--wash);
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+
+header.chrome{background:linear-gradient(160deg,var(--indigo) 55%,#5A2A48);color:#fff;position:relative;overflow:hidden;
+  padding:calc(22px + env(safe-area-inset-top)) var(--pad) 18px}
+header.chrome svg.lanterns{position:absolute;right:0;top:0;width:190px;height:150px;pointer-events:none}
+.lan{animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.eyebrow{position:relative;z-index:1;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:8px}
+h1{position:relative;z-index:1;margin:0;font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:.02em;line-height:1.25}
+.dates{position:relative;z-index:1;margin-top:6px;font-family:var(--mono);font-size:11.5px;color:#C4A9BD}
+.now{position:relative;z-index:1;margin-top:14px;display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.09);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#EEDFE8}
+.now b{color:#fff;font-weight:700}
+.pulse{width:7px;height:7px;border-radius:50%;background:#FFB347;flex:none}
+
+.days{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule);
+  display:flex;gap:8px;overflow-x:auto;padding:11px var(--pad);scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--rule);background:#fff;border-radius:999px;
+  padding:7px 14px;font-size:12.5px;color:var(--ink-60);font-weight:500;cursor:pointer;
+  display:flex;align-items:center;gap:7px;font-family:var(--sans)}
+.pill b{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.pill[aria-selected="true"]{background:var(--indigo);border-color:var(--indigo);color:#DCC8D6}
+.pill[aria-selected="true"] b{color:#fff}
+.pill.today::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
+
+main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
+.dayhead{margin-bottom:16px}
+.dayhead .kicker{font-family:var(--mono);font-size:11.5px;color:var(--verm);font-weight:700;letter-spacing:.08em}
+.dayhead h2{font-family:var(--serif);font-weight:700;font-size:22px;margin:5px 0 0;line-height:1.3}
+.dayhead .meta{margin-top:7px;font-size:12px;color:var(--ink-60)}
+
+.timeline{position:relative;margin-top:4px}
+.timeline::before{content:"";position:absolute;left:51px;top:14px;bottom:22px;width:2px;background:var(--rule)}
+.item{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:12px}
+.item .time{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--ink-60);text-align:right;padding-top:15px}
+.item .dot{position:absolute;left:47px;top:17px;width:10px;height:10px;border-radius:50%;
+  background:var(--indigo);box-shadow:0 0 0 3px var(--wash);z-index:1}
+.item.warn .dot{background:var(--verm)}
+.card{background:var(--paper);border-radius:14px;padding:13px 15px;box-shadow:0 1px 2px rgba(42,23,48,.06)}
+.card h3{margin:0;font-size:15px;font-weight:700;line-height:1.45}
+.card p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-60)}
+.card p.flag{color:var(--verm);font-weight:500}
+.tagrow{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#F8EEDB;color:#9A6A12}
+.tag.r{background:#FAEBEA;color:var(--verm)}
+.tag.g{background:#E5F2E7;color:#2A7A43}
+
+.stay{margin-top:6px;display:flex;align-items:center;gap:9px;background:var(--indigo);
+  color:#DCC8D6;border-radius:12px;padding:12px 15px;font-size:12.5px}
+.stay b{color:#fff}
+.foot{margin-top:14px;border-left:3px solid var(--gold);padding:2px 0 2px 12px;
+  font-size:12px;line-height:1.65;color:var(--ink-60)}
+.foot b{color:#9A6A12}
+
+.tips{margin-top:14px;background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(42,23,48,.06)}
+.tips h4{margin:0 0 10px;font-family:var(--serif);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tips h4 i{font-family:var(--serif);font-style:normal;font-size:11px;color:#fff;background:var(--verm);
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;font-weight:700}
+.tips ul{margin:0;padding:0;list-style:none}
+.tips li{padding:7px 0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.6;color:var(--ink-60)}
+.tips li:first-child{border-top:0;padding-top:0}
+.tips li b{color:var(--ink);font-weight:700}
+.progress{background:var(--indigo);border-radius:14px;padding:15px 16px;color:#fff;margin-bottom:18px}
+.progress .n{font-family:var(--mono);font-size:26px;font-weight:700}
+.progress .n span{font-size:14px;color:#B79DB0}
+.progress .lbl{font-size:11.5px;color:#B79DB0;margin-top:2px}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .35s ease}
+
+.grouphead{font-family:var(--serif);font-weight:700;font-size:16px;margin:22px 0 10px;display:flex;align-items:baseline;gap:9px}
+.grouphead:first-child{margin-top:0}
+.grouphead small{font-family:var(--mono);font-size:11px;color:var(--ink-40);font-weight:500}
+
+.get{position:relative;width:100%;text-align:left;border:0;cursor:pointer;font-family:var(--sans);
+  background:var(--paper);border-radius:14px;padding:13px 78px 13px 15px;margin-bottom:9px;
+  box-shadow:0 1px 2px rgba(42,23,48,.06);display:block}
+.get .nm{font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.get .sub{font-size:12px;color:var(--ink-60);margin-top:4px;line-height:1.55}
+.get .where{font-family:var(--mono);font-size:10.5px;color:var(--ink-40);margin-top:6px;letter-spacing:.03em}
+.seal{position:absolute;right:14px;top:50%;width:54px;height:54px;margin-top:-27px;
+  border:2.5px solid var(--verm);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:19px;color:var(--verm);
+  opacity:0;transform:rotate(-16deg) scale(1.5);transition:opacity .18s ease,transform .28s cubic-bezier(.2,1.4,.4,1)}
+.seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--verm);border-radius:50%;opacity:.55}
+.get[aria-pressed="true"]{background:#FCF7F6}
+.get[aria-pressed="true"] .nm{color:var(--ink-60)}
+.get[aria-pressed="true"] .seal{opacity:.92;transform:rotate(-9deg) scale(1)}
+
+/* ---- 接送 ---- */
+.leg{background:var(--paper);border-radius:14px;padding:14px 15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(42,23,48,.06)}
+.leg .od{display:flex;align-items:baseline;gap:10px;font-size:14.5px;font-weight:700;line-height:1.4}
+.leg .od .hm{font-family:var(--mono);color:var(--verm);flex:none}
+.lines{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.ln{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  background:var(--wash);border-radius:7px;padding:4px 9px 4px 6px;color:var(--ink-60)}
+.ln i{width:4px;height:14px;border-radius:2px;flex:none}
+.legmeta{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-40)}
+.legmeta b{color:var(--ink);font-weight:700}
+.legmeta button{margin-left:auto;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:5px 10px;
+  color:var(--verm);font-family:var(--sans);font-size:11.5px;font-weight:700;cursor:pointer}
+.leg p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink-60)}
+.leg p.flag{color:var(--verm);font-weight:500}
+
+/* ---- info ---- */
+.pass{background:var(--indigo);border-radius:16px;color:#fff;margin-bottom:12px;overflow:hidden}
+.pass .top{padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.pass .tag2{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.pass .no{font-family:var(--mono);font-size:15px;font-weight:700}
+.pass .route{display:flex;align-items:flex-end;gap:12px;padding:0 16px 14px}
+.pass .ap{flex:1}
+.pass .ap.r{text-align:right}
+.pass .code{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
+.pass .city{font-size:11px;color:#B79DB0;margin-top:4px}
+.pass .hm{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:6px}
+.pass .mid{flex:none;padding-bottom:22px;color:#8C6A86;font-size:15px}
+.pass .strip{background:rgba(255,255,255,.08);display:flex;padding:11px 16px;gap:20px}
+.pass .strip div{font-size:11px;color:#B79DB0}
+.pass .strip b{display:block;color:#fff;font-family:var(--mono);font-size:13.5px;font-weight:700;margin-top:3px}
+
+.hotel{background:var(--paper);border-radius:14px;padding:15px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(42,23,48,.06)}
+.hotel h4{margin:0;font-size:15px;font-weight:700;line-height:1.4}
+.hotel .zh{font-size:12px;color:var(--ink-40);margin-top:3px}
+.hotel .nights{font-family:var(--mono);font-size:12px;color:var(--verm);font-weight:700;margin-top:9px}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:7px 12px;font-size:12.5px;line-height:1.55;margin-top:11px}
+.kv dt{color:var(--ink-40);font-weight:500}
+.kv dd{margin:0;color:var(--ink)}
+.kv dd a{color:var(--verm);text-decoration:none;font-weight:700}
+.alert{background:#FAEBEA;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.65;color:#8E241C;margin-bottom:14px}
+.alert b{color:var(--verm)}
+.alert h4{margin:0 0 6px;font-size:14.5px;color:var(--verm)}
+.alert ol{margin:4px 0 0;padding-left:1.3em}
+.note{background:var(--paper);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(42,23,48,.06)}
+.note h4{margin:0 0 6px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.note h4 i{font-family:var(--mono);font-style:normal;font-size:11px;color:#fff;background:var(--gold);
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none}
+.note p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-60)}
+.note p b{color:var(--ink)}
+.hint{font-size:11px;color:var(--ink-40);line-height:1.6;margin:14px 0 0}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
+  background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
+  border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;border:0;background:none;padding:11px 0 12px;cursor:pointer;font-family:var(--sans);
+  font-size:11px;font-weight:700;color:var(--ink-40);display:flex;flex-direction:column;align-items:center;gap:5px}
+.tabbar button .ic{font-family:var(--serif);font-size:17px;line-height:1;font-weight:700}
+.tabbar button[aria-selected="true"]{color:var(--verm)}
+
+.maplink{display:inline-block;margin-left:6px;font-family:var(--sans);font-size:11px;font-weight:700;
+  color:var(--verm);background:#FAEBEA;border-radius:6px;padding:2px 7px;text-decoration:none;vertical-align:2px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--indigo);color:#fff;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+#toast.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--verm);outline-offset:2px;border-radius:8px}
+.seal{font-size:12px;letter-spacing:.06em}
+.tabbar button .ic{font-family:var(--mono)}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <svg class="lanterns" viewBox="0 0 190 150" aria-hidden="true">
+    <defs>
+      <radialGradient id="gl"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset="1" stop-color="#F29A3A"/></linearGradient>
+      <g id="L"><circle r="22" fill="url(#gl)"/><path d="M-8 -11 Q0 -15 8 -11 L6 9 Q0 12 -6 9Z" fill="url(#pp)"/></g>
+    </defs>
+    <g transform="translate(150 44)"><use href="#L" class="lan"/></g>
+    <g transform="translate(112 20) scale(.6)"><use href="#L" class="lan" style="animation-delay:-2s"/></g>
+    <g transform="translate(178 70) scale(.5)"><use href="#L" class="lan" style="animation-delay:-4s"/></g>
+    <g transform="translate(70 30) scale(.45)"><use href="#L" class="lan" style="animation-delay:-1s"/></g>
+  <div class="eyebrow">CHIANG MAI · CHIANG RAI</div>
+  <h1>Lanterns &amp; Massages</h1>
+  <div class="dates">2026.11.21 SAT — 11.27 FRI　·　FD243 / CI852</div>
+  <div class="now"><span class="pulse"></span><span id="nowline">Getting ready</span></div>
+</header>
+
+<nav class="days" id="days" role="tablist" aria-label="Choose a day"></nav>
+
+<main>
+  <div id="view-plan"></div>
+  <div id="view-route" hidden></div>
+  <div id="view-collect" hidden></div>
+  <div id="view-info" hidden></div>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Switch page">
+  <button data-tab="plan" aria-selected="true"><span class="ic">≡</span>Plan</button>
+  <button data-tab="route" aria-selected="false"><span class="ic">⇄</span>Pickups</button>
+  <button data-tab="collect" aria-selected="false"><span class="ic">✓</span>Collect</button>
+  <button data-tab="info" aria-selected="false"><span class="ic">i</span>Info</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return k in mem ? mem[k] : null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+};
+const HOTEL = "Villa Thai Orchid";
+
+/* ================= Plan ================= */
+const DAYS = [
+{n:1,iso:"2026-11-21",date:"11/21",dow:"Sat",title:"Arrive in Chiang Mai",sub:"Travel day: just get checked in",stay:HOTEL+" · Room 201",
+ items:[
+  {t:"18:55",a:"FD243 departs Taoyuan",n:"Taiwan time. Chiang Mai is 1 hour behind Taiwan"},
+  {t:"21:45",a:"Arrive at Chiang Mai Airport",n:"After immigration, take a Grab to the Old City"},
+  {t:"22:30",a:"Villa Thai Orchid check-in",n:"Hotel knows we're arriving late; front desk waits until 23:00. After that, self check-in (steps below)",warn:true,tags:["Late arrival notified"]}
+ ],
+ foot:"Room 201 for the first night only; we change rooms from night two.",
+ tips:[
+  ["Self check-in","Black key box at the front door, code 357. Inside are the door card and room key. The card opens the glass front door; room 201 is up the stairs."],
+  ["Slippers at the desk","Pick a pair of house slippers from the basket. They're a gift."],
+  ["Free snack bar","Next to reception, free 24 hours."],
+  ["Night staff emergency line","080-499-8090"]
+ ]},
+
+{n:2,iso:"2026-11-22",date:"11/22",dow:"Sun",title:"Massage Day × Sunday Market",sub:"Sleep in, then walk to the night market",stay:HOTEL+" · room change",
+ items:[
+  {t:"09:30",a:"Before leaving: 400 at the front desk",n:"For tomorrow's Zira Spa",warn:true,tags:["Zira"]},
+  {t:"10:00",a:"P Massage",n:"30 Kampangdin Rd, just south-east outside the Old City walls. Grab or walk. No bookings, walk-in only. Food nearby: see picks below",tags:["Walk-in"]},
+  {t:"12:30",a:"Lunch in the Old City",n:"Wherever we feel like after the massage"},
+  {t:"15:00",a:"Lila Thai Massage (Chedi Luang branch)",n:"Thai massage 120 min × 2. Klook order MVT527572; check the voucher's redemption steps before going",tags:["Booked","120 min"]},
+  {t:"17:00",a:"Sunday Walking Street",n:"Roughly 16:00 till late. Runs from Tha Phae Gate along Ratchadamnoen Rd to Wat Phra Singh. About 4 min walk from the hotel",tags:["Night market"]}
+ ],
+ foot:"Room change today. Ask the front desk for the time and new room number, then email the new number to Kiyora Spa.",
+ tips:[
+  ["Chiang Mai Gate Market","Closest breakfast to P Massage, just outside the south gate. A local morning market, 04:30–12:00, lots of cheap eats. Good before or after the massage."],
+  ["Chiang Mai Breakfast Restaurant (Saneha)","208 Prapokklao Rd in the Old City, 08:30–13:00. On the way back to the hotel."],
+  ["Baan Baan Breakfast","198 Ratchapakhinai Rd in the Old City, 07:00–14:00. Slow breakfasts and house-baked bread."],
+  ["Café de Thaan Aoan","2 min walk from the hotel, opens at 07:00. Coffee before heading out."],
+  ["Night market · seafood balls","Look like takoyaki. Buy them when you see them."],
+  ["Night market · fresh mango smoothie","Thick and refreshing. A must."],
+  ["Night market · ChaTraMue Thai tea","Get the green milk tea: jasmine notes, ask for low sugar."],
+  ["Night market · more","Northern Thai sausage, mango sticky rice, banana roti. Very crowded: wear bags in front, carry small change."]
+ ]},
+
+{n:3,iso:"2026-11-23",date:"11/23",dow:"Mon",title:"Thai Costume Shoot × Zira",sub:"Early makeup, massage in the afternoon",stay:HOTEL,
+ items:[
+  {t:"07:45",a:"Arrive at Charming CM Studio",n:"Be there 15 minutes early",warn:true},
+  {t:"08:00",a:"Thai costume rental + Thai makeup",n:"The Klook voucher says 08:00, not 09:00. 3-hour rental, until 11:00. Voucher KLK0963049578 · order TAU176125",warn:true,tags:["Booked","3 hours"]},
+  {t:"09:00",a:"Photographer session",n:"1 hour. Afterwards we can still wander the Old City in costume for our own photos",tags:["Photographer"]},
+  {t:"11:00",a:"Return the costumes"},
+  {t:"15:30",a:"Zira Spa",n:"Royal Thai Lanna Massage (Fon Leb) 120 min, 2 people. The 400 was left at the desk yesterday morning",tags:["Booked","120 min"]},
+  {t:"18:30",a:"Dinner",n:"See picks below"}
+ ],
+ foot:"Zira is now booked for 2 people.",
+ tips:[
+  ["CHUM Northern Kitchen","In the Old City, authentic Northern Thai. Small, refined portions; fills up at mealtimes, so go early."],
+  ["Dash Teak House","Lanna-style Thai food in a century-old teak house. Very romantic once the lights come on."],
+  ["Nun's Restaurant","Rachadamnoen Soi 5, khao soi with chicken. Mon–Sat 11:00–21:00, open today."],
+  ["Kao Soy Nimman","Nimman Soi 7, near Maya mall, Michelin Bib Gourmand several years running. The signature is khao soi: coconut curry broth with chicken drumstick and egg noodles, topped with crispy fried noodles. Big portions, low prices; there's a queue at mealtimes but tables turn fast. Same lane as Kiyora, so 11/25 works too."]
+ ]},
+
+{n:4,iso:"2026-11-24",date:"11/24",dow:"Tue",title:"Lantern Festival",sub:"The main event: we leave in the afternoon",stay:HOTEL,
+ items:[
+  {t:"09:30",a:"Wat Pan Whaen tok sen massage",n:"Traditional Lanna hammer massage inside the temple. Opens 9:00, walk-in. About 1 hour is enough",tags:["Walk-in","Tok sen"]},
+  {t:"11:30",a:"THE HOUSE by Ginger",n:"199 Moonmuang Rd, 2 people. Table held for 10 minutes only. Tel 053-287-681",tags:["Booked"]},
+  {t:"12:40",a:"Back to the hotel to change",n:"Mostly white, modest: no sleeveless, backless, shorts or short skirts",warn:true},
+  {t:"13:00",a:"Lantern festival pickup in the lobby",n:"13:00–13:40. CAD standard seats, order RZ2601140G5968. Bring passports + the printed confirmation",warn:true,tags:["Booked","Passport","Voucher"]}
+ ],
+ foot:"Traffic is heavy during the festival, so the driver may be late. Be patient. When we get off, note the driver's phone, name and plate; after the event, meet back where we were dropped off.",
+ tips:[
+  ["Print the confirmation","The driver checks it when we board, then hands out the physical entry tickets."],
+  ["Passports","Checked at the entrance. Both of us need them."],
+  ["What's included","2 lanterns per person, food, and hotel transfers within the Old City. You can't bring your own lanterns."],
+  ["Etiquette","Respect the ceremony; stay quiet while the monks chant."],
+  ["Cancellation","No cancellations or changes once booked, including flight delays or weather."]
+ ]},
+
+{n:5,iso:"2026-11-25",date:"11/25",dow:"Wed",title:"Jungle Zipline × Kiyora",sub:"Get active, then unwind",stay:HOTEL,
+ items:[
+  {t:"09:30",a:"Wait in the lobby for Jungle Flight",n:"Driver arrives 09:30–10:00. JF2: 35 platforms, 19 ziplines (no cooking class). Order ATP901666",tags:["Booked","Pickup"]},
+  {t:"14:00",a:"Kiyora Spa hotel pickup",n:"Wait in the lobby 14:00–14:05. 14:30 Deep Muscle Relief, 2 people. Booking code W19NOV1735RS",warn:true,tags:["Booked","Pickup"]},
+  {t:"16:30",a:"Nimman afternoon tea + stroll",n:"No rush back to the Old City; wander Nimman. See picks below"},
+  {t:"18:30",a:"Dinner in Nimman",n:"Grab back to the Old City afterwards"},
+  {t:"21:00",a:"Early night",n:"Tomorrow's pickup is at 07:10"}
+ ],
+ foot:"Kiyora needs our room number: email them the new one after the room change. After the massage we'll have tea and dinner in Nimman together.",
+ tips:[
+  ["What to wear for the zipline","Sneakers and clothes you can move in. Strap your phone or put it away."],
+  ["Kiyora Spa","Nimman Soi 7. Arrive a bit early to fill in the health form. Tipping is optional."],
+  ["Guu Fusion Roti & Tea","Afternoon tea. Corner of Nimman Soi 3, roti specialist with sweet and savoury fillings, about 40–65 baht each. Open late."],
+  ["Ristr8to Coffee","Right next to Guu Roti. Coffee by a world latte-art champion."],
+  ["Mont Nomsod","Nimman's toast specialist. Order the pandan custard and butter on toast."],
+  ["Tong Tem Toh","Dinner. Nimman Soi 13, Northern Thai. Often a queue at dinner; you order by number while you wait."],
+  ["Kuakai Nimman","Dinner. Michelin Bib Gourmand Thai."],
+  ["So Lao","Dinner. Across from Nimman Soi 7, Isan food and som tam."],
+  ["Kao Soy Nimman","Michelin Bib Gourmand khao soi, in the same lane as Kiyora (Nimman Soi 7), a short walk after the massage. Big portions, low prices; queue at mealtimes but fast turnover. Catch it today if we missed it on 11/23."]
+ ]},
+
+{n:6,iso:"2026-11-26",date:"11/26",dow:"Thu",title:"Chiang Rai Day Trip",sub:"White Temple · Blue Temple · Black House",stay:HOTEL,
+ items:[
+  {t:"07:10",a:"Wait in the lobby for PNP Holiday",n:"07:10–07:30. Shared transfer, may be early or late, so wait in the lobby. Show the e-voucher, order RYA475040",warn:true,tags:["Booked","Pickup"]},
+  {t:"19:30",a:"Freshen up and dinner",n:"Eat on the walk from the hotel to Makkha; see picks below. Don't eat too much before the massage"},
+  {t:"21:00",a:"Makkha Health & Spa (Rachadamnoen)",n:"Sophie: hot stone 90 min; Chang Li: Thai balm massage 60 min. THB 3,280 paid, Booking ID 100681. No pickup; we walk there",tags:["Paid"]}
+ ],
+ foot:"If we're stuck in traffic on the way back, call Makkha to let them know.",
+ tips:[
+  ["White Temple dress code","Cover shoulders and knees at the temples."],
+  ["PNP Holiday","Questions: WhatsApp +66 92 455 5909."],
+  ["Huen Phen","Top dinner pick, closest to the hotel. South of Wat Chedi Luang on Ratchamanka Rd, a 50-year-old Northern Thai institution. Dinner is in a room full of antiques, 17:00–22:00."],
+  ["Ruen Tamarind","Garden restaurant of Tamarind Village hotel, Ratchadamnoen Soi 1, a quiet courtyard under a big old tree. Khao soi, green curry, khan tok set. Open till 22:30, easy walk to Makkha after."],
+  ["Thaan Aoan","Relaxed Thai spot on Prapokklao Rd by the hotel. Closes around 20:00, so only if we're back early and too tired to go far."],
+  ["Pad-thai Rachadumnurn","3 min walk from the hotel. Pad thai, for something quick."],
+  ["Nun's Restaurant","Rachadamnoen Soi 5, khao soi with chicken. Closes at 21:00, only works if we're back early from Chiang Rai."],
+  ["After Makkha","Their listing says mango sticky rice and a drink are served after the treatment, so save a little room."]
+ ]},
+
+{n:7,iso:"2026-11-27",date:"11/27",dow:"Fri",title:"Heading Home",sub:"Off to the airport in the morning",stay:null,
+ items:[
+  {t:"08:30",a:"Check out, Grab to the airport",n:"The Old City is close to the airport. Aim to arrive 2.5 hours before an international flight"},
+  {t:"11:25",a:"CI852 departs Chiang Mai",n:"Lands at Taoyuan 15:55"}
+ ],
+ foot:"Flight times are from online schedules; double-check against the tickets before leaving."}
+];
+
+/* ================= Pickups ================= */
+const C = {
+  grab:{n:"Grab (book ourselves)",c:"#00B14F"},
+  van:{n:"Venue pickup",c:"#C8352B"},
+  walk:{n:"Walk",c:"#968A90"}
+};
+const RIDES = [
+{day:"DAY 1　11/21 (Sat)",legs:[
+  {h:"21:45",f:"Airport → Hotel",l:[C.grab],n:"Grab to Villa Thai Orchid in the Old City after immigration"}
+]},
+{day:"DAY 4　11/24 (Tue)",legs:[
+  {h:"13:00",f:"CAD lantern festival pickup",l:[C.van],w:"13:00–13:40 hotel lobby",code:"RZ2601140G5968",tel:"+66-61-005-0573",n:"Han Chiangmai travel agency. Traffic may delay the driver; note the driver's phone, name and plate",flag:true}
+]},
+{day:"DAY 5　11/25 (Wed)",legs:[
+  {h:"09:30",f:"Jungle Flight zipline",l:[C.van],w:"09:30–10:00 hotel lobby",code:"ATP901666"},
+  {h:"14:00",f:"Kiyora Spa",l:[C.van],w:"14:00–14:05 hotel lobby",code:"W19NOV1735RS",n:"Email them the new room number first",flag:true}
+]},
+{day:"DAY 6　11/26 (Thu)",legs:[
+  {h:"07:10",f:"PNP Holiday Chiang Rai day trip",l:[C.van],w:"07:10–07:30 hotel lobby",code:"RYA475040",tel:"+66 92 455 5909 (WhatsApp)",n:"Shared transfer, may come early or late; show the e-voucher",flag:true},
+  {h:"21:00",f:"Hotel → Makkha Rachadamnoen",l:[C.walk],code:"100681",n:"No pickup from the spa"}
+]},
+{day:"DAY 7　11/27 (Fri)",legs:[
+  {h:"08:30",f:"Hotel → Airport",l:[C.grab],n:"CI852 departs 11:25"}
+]}
+];
+
+/* ================= Collect ================= */
+const COLLECT = [
+ {group:"Massage trail",items:[
+  {id:"m1",nm:"P Massage",sub:"30 Kampangdin Rd, walk-in",where:"11/22 morning"},
+  {id:"m2",nm:"Lila Thai Massage 120 min",sub:"Massage shop that trains and employs women after prison",where:"Chedi Luang branch · 11/22"},
+  {id:"m3",nm:"Zira Spa Royal Lanna 120 min",sub:"Royal Thai Lanna Massage (Fon Leb)",where:"11/23 15:30"},
+  {id:"m4",nm:"Wat Pan Whaen tok sen",sub:"Lanna hammer massage inside a temple",where:"11/24 morning"},
+  {id:"m5",nm:"Kiyora Spa Deep Muscle Relief",sub:"Deep Muscle Relief",where:"Nimman · 11/25"},
+  {id:"m6",nm:"Makkha hot stone + Thai balm",sub:"Sophie hot stone 90 min · Chang Li balm 60 min",where:"Rachadamnoen · 11/26"}
+ ]},
+ {group:"Street food",items:[
+  {id:"f1",nm:"Seafood balls",sub:"Look like takoyaki",where:"Sunday Walking Street"},
+  {id:"f2",nm:"Fresh mango smoothie",sub:"Super thick",where:"Sunday Walking Street"},
+  {id:"f3",nm:"ChaTraMue green milk tea",sub:"Low sugar",where:"ChaTraMue"},
+  {id:"f4",nm:"Sai ua sausage",sub:"Herb-packed Northern Thai classic",where:"Sunday Walking Street"},
+  {id:"f5",nm:"Mango sticky rice",sub:"",where:"Sunday Walking Street"},
+  {id:"f6",nm:"Banana roti",sub:"",where:"Old City carts"},
+  {id:"f7",nm:"Khao soi",sub:"Nun's or Kao Soy Nimman",where:"Chiang Mai must-eat"}
+ ]},
+ {group:"Moments",items:[
+  {id:"s1",nm:"Thai costume photoshoot",sub:"1 hour with a photographer",where:"11/23"},
+  {id:"s2",nm:"Release a lantern",sub:"Two each, make a wish",where:"11/24"},
+  {id:"s3",nm:"19 ziplines",sub:"",where:"11/25"},
+  {id:"s4",nm:"White Temple",sub:"",where:"Chiang Rai · 11/26"},
+  {id:"s5",nm:"Blue Temple",sub:"",where:"Chiang Rai · 11/26"},
+  {id:"s6",nm:"Black House",sub:"",where:"Chiang Rai · 11/26"}
+ ]}
+];
+
+/* ================= Info ================= */
+const FLIGHTS = [
+ {tag:"OUTBOUND",no:"FD243",date:"2026.11.21 (Sat)",
+  a:{code:"TPE",city:"Taipei Taoyuan",t:"18:55"},b:{code:"CNX",city:"Chiang Mai",t:"21:45"},air:"Thai AirAsia",dur:"3h 50m"},
+ {tag:"INBOUND",no:"CI852",date:"2026.11.27 (Fri)",
+  a:{code:"CNX",city:"Chiang Mai",t:"11:25"},b:{code:"TPE",city:"Taipei Taoyuan",t:"15:55"},air:"China Airlines",dur:"3h 30m"}
+];
+const CHECKS = [
+ {n:"01",h:"Reply to the hotel",p:"They asked us to confirm we received the check-in email."},
+ {n:"02",h:"Send Kiyora the new room number",p:"After the 11/22 room change, email Kiyora Spa the new room number so the driver can find us."},
+ {n:"03",h:"Print the lantern festival confirmation",p:"The driver checks it before handing out entry tickets. Both passports too."},
+ {n:"04",h:"Leave 400 on the morning of 11/22",p:"At the hotel front desk before going out, for Zira Spa."},
+ {n:"05",h:"Plain white outfits",p:"For the 11/24 lantern festival. No sleeveless, backless, shorts or short skirts."},
+ {n:"06",h:"Thai baht cash",p:"Night markets, the temple massage and walk-in shops are mostly cash only. Keep some for tips."}
+];
+
+/* ================= Maps ================= */
+const PLACES = {
+  "Arrive at Chiang Mai Airport":"Chiang Mai International Airport",
+  "Check out, Grab to the airport":"Chiang Mai International Airport",
+  "Villa Thai Orchid check-in":"Villa Thai Orchid Chiang Mai",
+  "Back to the hotel to change":"Villa Thai Orchid Chiang Mai",
+  "Lantern festival pickup in the lobby":"Villa Thai Orchid Chiang Mai",
+  "Wait in the lobby for Jungle Flight":"Villa Thai Orchid Chiang Mai",
+  "Wait in the lobby for PNP Holiday":"Villa Thai Orchid Chiang Mai",
+  "Kiyora Spa hotel pickup":"Kiyora Spa Chiang Mai",
+  "Villa Thai Orchid (Adults Only)":"Villa Thai Orchid Chiang Mai",
+  "P Massage":"P Massage, 30 Kampangdin Rd, Changkran, Mueang Chiang Mai District, Chiang Mai 50100",
+  "Chiang Mai Gate Market":"Chiang Mai Gate Market",
+  "Chiang Mai Breakfast Restaurant (Saneha)":"Chiang Mai Breakfast Restaurant Saneha 208 Prapokklao Road",
+  "Baan Baan Breakfast":"Baan Baan Breakfast Chiang Mai",
+  "Lila Thai Massage (Chedi Luang branch)":"Lila Thai Massage Chedi Luang Chiang Mai",
+  "Sunday Walking Street":"Sunday Walking Street Chiang Mai",
+  "Café de Thaan Aoan":"Cafe de Thaan Aoan Chiang Mai",
+  "Pad-thai Rachadumnurn":"Pad Thai Rachadamnoen Chiang Mai",
+  "Night market · ChaTraMue Thai tea":"ChaTraMue Chiang Mai Old City",
+  "Arrive at Charming CM Studio":"Charming CM Studio Chiang Mai",
+  "Charming CM Studio":"Charming CM Studio Chiang Mai",
+  "Zira Spa":"Zira Spa Chiang Mai",
+  "CHUM Northern Kitchen":"CHUM Northern Kitchen Chiang Mai",
+  "Dash Teak House":"Dash Teak House Chiang Mai",
+  "Nun's Restaurant":"Nun's Restaurant Rachadamnoen Chiang Mai",
+  "Kao Soy Nimman":"Kao Soy Nimman Chiang Mai",
+  "Guu Fusion Roti & Tea":"Guu Fusion Roti & Tea Nimman Chiang Mai",
+  "Ristr8to Coffee":"Ristr8to Coffee Nimman Chiang Mai",
+  "Mont Nomsod":"Mont Nomsod Nimman Chiang Mai",
+  "Tong Tem Toh":"Tong Tem Toh Nimman Soi 13 Chiang Mai",
+  "Kuakai Nimman":"Kuakai Nimman Chiang Mai",
+  "So Lao":"So Lao Chiang Mai Nimman",
+  "Nimman afternoon tea + stroll":"One Nimman Chiang Mai",
+  "Wat Pan Whaen tok sen massage":"Wat Phan Waen Chiang Mai",
+  "THE HOUSE by Ginger":"THE HOUSE by Ginger Chiang Mai",
+  "Jungle Flight zipline":"Jungle Flight Zipline Chiang Mai",
+  "Kiyora Spa":"Kiyora Spa Chiang Mai",
+  "Makkha Health & Spa (Rachadamnoen)":"Makkha Health & Spa Burirattana Hotel Rachadamnoen Chiang Mai",
+  "Huen Phen":"Huen Phen Restaurant Ratchamanka Chiang Mai",
+  "Ruen Tamarind":"Ruen Tamarind Tamarind Village Chiang Mai",
+  "Thaan Aoan":"Cafe de Thaan Aoan Chiang Mai",
+  "After Makkha":"Makkha Health & Spa Burirattana Hotel Rachadamnoen Chiang Mai",
+  "Freshen up and dinner":"Villa Thai Orchid Chiang Mai",
+  "Lila Thai Massage 120 min":"Lila Thai Massage Chedi Luang Chiang Mai",
+  "Zira Spa Royal Lanna 120 min":"Zira Spa Chiang Mai",
+  "Wat Pan Whaen tok sen":"Wat Phan Waen Chiang Mai",
+  "Kiyora Spa Deep Muscle Relief":"Kiyora Spa Chiang Mai",
+  "Makkha hot stone + Thai balm":"Makkha Health & Spa Burirattana Hotel Rachadamnoen Chiang Mai",
+  "Hotel → Makkha Rachadamnoen":"Makkha Health & Spa Burirattana Hotel Rachadamnoen Chiang Mai",
+  "Airport → Hotel":"Villa Thai Orchid Chiang Mai",
+  "Hotel → Airport":"Chiang Mai International Airport",
+  "White Temple dress code":"Wat Rong Khun Chiang Rai",
+  "White Temple":"Wat Rong Khun Chiang Rai",
+  "Blue Temple":"Wat Rong Suea Ten Chiang Rai",
+  "Black House":"Baan Dam Museum Chiang Rai",
+  "PNP Holiday Chiang Rai day trip":"Villa Thai Orchid Chiang Mai"
+};
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const mapA = k => PLACES[k] ? ` <a class="maplink" href="${mapUrl(PLACES[k])}" target="_blank" rel="noopener" aria-label="Open ${esc(k)} in Google Maps">Map ↗</a>` : "";
+
+/* ================= render ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let current = 0;
+
+function todayIndex(){
+  const t = new Date();
+  const iso = t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  return DAYS.findIndex(d => d.iso === iso);
+}
+function renderPills(){
+  const ti = todayIndex();
+  $("#days").innerHTML = DAYS.map((d,i)=>
+    `<button class="pill${i===ti?" today":""}" role="tab" aria-selected="${i===current}" data-i="${i}"><b>${d.date}</b>${d.dow}</button>`).join("");
+}
+function tagClass(t){ return /Booked|Paid|notified/.test(t) ? "g" : /Walk-in|Passport|Voucher/.test(t) ? "r" : ""; }
+function renderPlan(){
+  const d = DAYS[current];
+  $("#view-plan").innerHTML = `
+    <div class="dayhead">
+      <div class="kicker">DAY ${d.n} · ${d.date} (${d.dow})</div>
+      <h2>${esc(d.title)}</h2>
+      <div class="meta">${esc(d.sub)}</div>
+    </div>
+    <div class="timeline">
+      ${d.items.map(it=>`
+        <div class="item${it.warn?" warn":""}"><span class="dot"></span>
+          <div class="time">${it.t}</div>
+          <div class="card">
+            <h3>${esc(it.a)}${mapA(it.a)}</h3>
+            ${it.n?`<p class="${it.warn?"flag":""}">${esc(it.n)}</p>`:""}
+            ${it.tags?`<div class="tagrow">${it.tags.map(t=>`<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join("")}</div>`:""}
+          </div>
+        </div>`).join("")}
+    </div>
+    ${d.stay ? `<div class="stay">Tonight　<b>${esc(d.stay)}</b></div>` : ""}
+    ${d.foot?`<div class="foot"><b>Note　</b>${esc(d.foot)}</div>`:""}
+    ${d.tips?`<div class="tips"><h4><i>★</i>${d.n===1?"Check-in guide":d.n===4?"Lantern festival guide":"Picks nearby"}</h4><ul>${
+      d.tips.map(t=>`<li><b>${esc(t[0])}</b>${mapA(t[0])}　${esc(t[1])}</li>`).join("")}</ul></div>`:""}`;
+}
+function renderRoute(){
+  $("#view-route").innerHTML = RIDES.map(g=>`
+    <div class="grouphead">${esc(g.day)}</div>
+    ${g.legs.map(lg=>`
+      <div class="leg">
+        <div class="od"><span class="hm">${lg.h}</span><span>${esc(lg.f)}${mapA(lg.f)}</span></div>
+        <div class="lines">${lg.l.map(x=>`<span class="ln"><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join("")}
+          ${lg.w?`<span class="ln"><i style="background:#C9902A"></i>${esc(lg.w)}</span>`:""}</div>
+        ${lg.code||lg.tel?`<div class="legmeta">${lg.code?`<span>Order <b>${esc(lg.code)}</b></span>`:""}${lg.tel?`<span><b>${esc(lg.tel)}</b></span>`:""}
+          ${lg.code?`<button data-copy="${esc(lg.code)}">Copy order</button>`:""}</div>`:""}
+        ${lg.n?`<p class="${lg.flag?"flag":""}">${esc(lg.n)}</p>`:""}
+      </div>`).join("")}`).join("")
+    + `<p class="hint">All venue pickups are from the Villa Thai Orchid lobby. Shared vans can be early or late, so head down a little ahead of time.</p>`;
+}
+function renderCollect(){
+  const total = COLLECT.reduce((a,g)=>a+g.items.length,0);
+  const done = COLLECT.flatMap(g=>g.items).filter(i=>store.get("cm:"+i.id)==="1").length;
+  $("#view-collect").innerHTML = `
+    <div class="progress">
+      <div class="n">${done}<span> / ${total}</span></div>
+      <div class="lbl">Massages, street food and moments collected</div>
+      <div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div>
+    </div>
+    ${COLLECT.map(g=>`
+      <div class="grouphead">${esc(g.group)} <small>${g.items.length} items</small></div>
+      ${g.items.map(i=>{
+        const on = store.get("cm:"+i.id)==="1";
+        return `<div class="get" role="button" tabindex="0" data-get="${i.id}" aria-pressed="${on}">
+          <div class="nm">${esc(i.nm)}</div>${PLACES[i.nm]?`<a class="maplink" style="position:relative;z-index:2" href="${mapUrl(PLACES[i.nm])}" target="_blank" rel="noopener">Map ↗</a>`:""}${i.sub?`<div class="sub">${esc(i.sub)}</div>`:""}
+          <div class="where">${esc(i.where)}</div>
+          <span class="seal" aria-hidden="true">DONE</span></div>`;
+      }).join("")}`).join("")}`;
+}
+function renderInfo(){
+  $("#view-info").innerHTML = `
+    <div class="grouphead">Flights</div>
+    ${FLIGHTS.map(f=>`
+      <div class="pass">
+        <div class="top"><span class="tag2">${esc(f.tag)}</span><span class="no">${esc(f.no)}</span></div>
+        <div class="route">
+          <div class="ap"><div class="code">${f.a.code}</div><div class="city">${esc(f.a.city)}</div><div class="hm">${f.a.t}</div></div>
+          <div class="mid">✈</div>
+          <div class="ap r"><div class="code">${f.b.code}</div><div class="city">${esc(f.b.city)}</div><div class="hm">${f.b.t}</div></div>
+        </div>
+        <div class="strip">
+          <div>Date<b>${esc(f.date)}</b></div>
+          <div>Airline<b>${esc(f.air)}</b></div>
+          <div>Flight<b>${esc(f.dur)}</b></div>
+        </div>
+      </div>`).join("")}
+    <p class="hint">All times are local; Chiang Mai is 1 hour behind Taiwan. Flight times are from online schedules, so double-check the tickets before leaving.</p>
+
+    <div class="grouphead">Stay</div>
+    <div class="hotel">
+      <h4>Villa Thai Orchid (Adults Only)</h4>
+      <div class="zh">Inside the Old City, next to Wat Chedi Luang</div>
+      <div class="nights">11/21 (Sat) – 11/27 (Fri)　6 nights</div>
+      <dl class="kv">
+        <dt>Room</dt><dd>201 for night one; new room from night two (number TBC)</dd>
+        <dt>Late</dt><dd>Front desk staffed until 23:00</dd>
+        <dt>Address</dt><dd>1/1 Prapokklao Rd Soi 8, Chiang Mai</dd>
+        <dt>Nearby</dt><dd>Sunday market 4 min walk, Tha Phae Gate about 10 min</dd>
+        <dt>Night</dt><dd><a href="tel:0804998090">080-499-8090</a></dd>
+      </dl>
+    </div>
+    <div class="alert">
+      <h4>Self check-in after 23:00</h4>
+      <ol>
+        <li>Black key box at the front door, code <b>357</b></li>
+        <li>Door card and room key are inside</li>
+        <li>Card opens the glass front door, key opens 201; take the stairs</li>
+        <li>Grab a pair of slippers from the basket at reception (a gift)</li>
+      </ol>
+    </div>
+    <div class="note"><h4><i>★</i>Free hotel perks</h4><p>Snack bar by reception, <b>free 24 hours</b>. Free laundry: leave the basket outside the door in the morning, back by evening.</p></div>
+
+    <div class="grouphead">Before we go <small>${CHECKS.length} items</small></div>
+    ${CHECKS.map(c=>`<div class="note"><h4><i>${c.n}</i>${esc(c.h)}</h4><p>${esc(c.p)}</p></div>`).join("")}
+
+    <div class="grouphead">All bookings</div>
+    <div class="note"><h4><i>B</i>Lila Thai Massage (Chedi Luang branch)</h4><p>11/22 (Sun) <b>15:00</b>, Thai massage 120 min × 2. Klook order MVT527572.</p></div>
+    <div class="note"><h4><i>B</i>Charming CM Studio</h4><p>11/23 (Mon) <b>08:00</b> (arrive 07:45), Thai costume rental + Thai makeup 3 hours, photographer 1 hour. Voucher KLK0963049578, order TAU176125.</p></div>
+    <div class="note"><h4><i>B</i>Zira Spa</h4><p>11/23 (Mon) <b>15:30</b>, Royal Thai Lanna Massage (Fon Leb) 120 min, 2 people. 400 left at the hotel desk on the morning of 11/22.</p></div>
+    <div class="note"><h4><i>D</i>THE HOUSE by Ginger</h4><p>11/24 (Tue) <b>11:30</b>, 2 people. 199 Moonmuang Rd, open 11:00–23:00. <b>Table held for 10 minutes only</b>; to change, call 053-287-681 or email contact@thehousethailand.com.</p></div>
+    <div class="note"><h4><i>B</i>CAD Lantern Festival (standard seats)</h4><p>11/24 (Tue) <b>13:00–13:40</b> lobby pickup. Order RZ2601140G5968, Han Chiangmai travel agency +66-61-005-0573. Bring passports + the printed confirmation.</p></div>
+    <div class="note"><h4><i>B</i>Jungle Flight zipline</h4><p>11/25 (Wed) <b>09:30–10:00</b> lobby pickup. JF2, 35 platforms · 19 ziplines, 2 people. Order ATP901666.</p></div>
+    <div class="note"><h4><i>B</i>Kiyora Spa</h4><p>11/25 (Wed) <b>14:30</b> (pickup 14:00–14:05), Deep Muscle Relief, 2 people. Booking code W19NOV1735RS. <b>Send them our room number.</b></p></div>
+    <div class="note"><h4><i>B</i>PNP Holiday Chiang Rai day trip</h4><p>11/26 (Thu) <b>07:10–07:30</b> lobby pickup, White Temple + Blue Temple + Black House, 2 people. Order RYA475040, WhatsApp +66 92 455 5909.</p></div>
+    <div class="note"><h4><i>B</i>Makkha Health & Spa (Rachadamnoen)</h4><p>11/26 (Thu) <b>21:00</b>, Sophie hot stone 90 min, Chang Li Thai balm massage 60 min, THB 3,280 paid in full. Booking ID 100681, no pickup.</p></div>`;
+}
+function linkInfo(){
+  document.querySelectorAll("#view-info .note h4, #view-info .hotel h4").forEach(h=>{
+    const k = [...h.childNodes].filter(n=>n.nodeName!=="I").map(n=>n.textContent).join("").trim();
+    if(PLACES[k]) h.insertAdjacentHTML("beforeend", mapA(k));
+  });
+}
+function renderNow(){
+  const ti = todayIndex(), t = new Date();
+  let txt;
+  if(ti < 0){
+    const diff = Math.ceil((new Date("2026-11-21T00:00:00") - t)/86400000);
+    txt = diff > 0 ? `<b>${diff}</b> day${diff>1?"s":""} to go` : "Trip complete. Welcome home!";
+  }else{
+    const d = DAYS[ti];
+    const hhmm = String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+    const next = d.items.find(i => i.t > hhmm);
+    txt = next ? `Day ${d.n} · Next: <b>${esc(next.a)}</b> ${next.t}` : `Day ${d.n} · All done for today`;
+  }
+  $("#nowline").innerHTML = txt;
+}
+function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),1400); }
+
+$("#days").addEventListener("click", e=>{
+  const b = e.target.closest(".pill"); if(!b) return;
+  current = +b.dataset.i; renderPills(); renderPlan();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("#view-route").addEventListener("click", e=>{
+  const b = e.target.closest("[data-copy]"); if(!b) return;
+  try{ navigator.clipboard.writeText(b.dataset.copy).then(()=>toast("Copied "+b.dataset.copy),()=>toast("Long-press the order number to copy")); }
+  catch(x){ toast("Long-press the order number to copy"); }
+});
+$("#view-collect").addEventListener("click", e=>{
+  if(e.target.closest("a")) return;
+  const b = e.target.closest("[data-get]"); if(!b) return;
+  const k = "cm:"+b.dataset.get, on = store.get(k)==="1";
+  store.set(k, on ? "0" : "1");
+  b.setAttribute("aria-pressed", String(!on));
+  const total = COLLECT.reduce((a,g)=>a+g.items.length,0);
+  const done = COLLECT.flatMap(g=>g.items).filter(i=>store.get("cm:"+i.id)==="1").length;
+  $(".progress .n").innerHTML = `${done}<span> / ${total}</span>`;
+  $(".bar i").style.width = Math.round(done/total*100)+"%";
+});
+document.querySelectorAll(".tabbar button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-selected", String(b===btn)));
+    const tab = btn.dataset.tab;
+    ["plan","route","collect","info"].forEach(t=>{ $("#view-"+t).hidden = (t!==tab); });
+    $("#days").style.display = tab==="plan" ? "flex" : "none";
+    if(tab==="collect") renderCollect();
+    window.scrollTo({top:0});
+  });
+});
+
+const ti0 = todayIndex();
+current = ti0 >= 0 ? ti0 : 0;
+renderPills(); renderPlan(); renderRoute(); renderCollect(); renderInfo(); linkInfo(); renderNow();
+setInterval(renderNow, 60000);
+</script>
+</body>
+</html>
